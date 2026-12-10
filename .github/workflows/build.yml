@@ -26,20 +26,15 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Setup Gradle (for wrapper bootstrap if needed)
-        if: hashFiles('android/gradlew') == ''
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.11.1"
-
       - name: Ensure Android Gradle Wrapper exists
         if: hashFiles('android/gradlew') == ''
         run: |
-          mkdir -p /tmp/gw
-          cd /tmp/gw
-          gradle wrapper --gradle-version 8.11.1
-          cp gradlew gradlew.bat "${{ github.workspace }}/android/"
-          cp gradle/wrapper/gradle-wrapper.jar "${{ github.workspace }}/android/gradle/wrapper/"
+          flutter create --platforms=android --org com.attendly --project-name attendly /tmp/fc
+          mkdir -p "${{ github.workspace }}/android/gradle/wrapper"
+          cp /tmp/fc/android/gradlew /tmp/fc/android/gradlew.bat "${{ github.workspace }}/android/"
+          cp /tmp/fc/android/gradle/wrapper/gradle-wrapper.jar "${{ github.workspace }}/android/gradle/wrapper/"
+          cp /tmp/fc/android/gradle/wrapper/gradle-wrapper.properties "${{ github.workspace }}/android/gradle/wrapper/"
+          cp /tmp/fc/android/settings.gradle.kts "${{ github.workspace }}/android/settings.gradle.kts"
           chmod +x "${{ github.workspace }}/android/gradlew"
 
       - name: Get Flutter dependencies
