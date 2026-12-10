@@ -32,7 +32,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          _SectionLabel('Appearance'),
+          const _SectionLabel('Appearance'),
           const SizedBox(height: 8),
           Card(
             child: Padding(
@@ -80,7 +80,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          _SectionLabel('Attendance Policy'),
+          const _SectionLabel('Attendance Policy'),
           const SizedBox(height: 8),
           Card(
             child: Padding(
@@ -141,7 +141,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          _SectionLabel('Security'),
+          const _SectionLabel('Security'),
           const SizedBox(height: 8),
           Card(
             child: Column(
@@ -179,7 +179,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          _SectionLabel('Backup & Restore'),
+          const _SectionLabel('Backup & Restore'),
           const SizedBox(height: 8),
           Card(
             child: Column(
