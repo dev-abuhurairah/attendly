@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -322,19 +320,13 @@ class _StudentsTabState extends ConsumerState<StudentsTab> {
 
   Future<void> _importStudents() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
-        allowedExtensions: ['csv', 'xlsx', 'xls'],
-        withData: true,
+        allowedExtensions: const ['csv', 'xlsx', 'xls'],
       );
-      if (result == null || result.files.isEmpty) return;
+      if (file == null) return;
 
-      final file = result.files.first;
-      final bytes = file.bytes ??
-          (file.path != null ? await File(file.path!).readAsBytes() : null);
-      if (bytes == null) {
-        throw StateError('Unable to read selected file.');
-      }
+      final bytes = await file.readAsBytes();
 
       final ext = file.extension ??
           (file.name.contains('.') ? file.name.split('.').last : 'csv');

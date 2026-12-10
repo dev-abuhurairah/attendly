@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -340,21 +338,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _restoreDatabase() async {
     setState(() => _busyBackup = true);
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.any,
-        withData: true,
-      );
-      if (result == null || result.files.isEmpty) {
+      final file = await FilePicker.pickFile();
+      if (file == null) {
         if (mounted) setState(() => _busyBackup = false);
         return;
       }
 
-      final file = result.files.first;
-      final bytes = file.bytes ??
-          (file.path != null ? await File(file.path!).readAsBytes() : null);
-      if (bytes == null) {
-        throw StateError('Could not read the selected file.');
-      }
+      final bytes = await file.readAsBytes();
 
       if (!mounted) return;
       final confirmed = await showDialog<bool>(
