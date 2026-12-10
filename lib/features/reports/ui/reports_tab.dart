@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -97,7 +97,7 @@ class ReportsTab extends ConsumerWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'All ${subjects.length} subjects combined • PDF, Excel, PNG',
+                                'All ${subjects.length} subjects combined â€¢ PDF, Excel, PNG',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,
                                 ),

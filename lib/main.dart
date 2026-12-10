@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -35,6 +35,12 @@ class AttendlyApp extends ConsumerWidget {
       themeMode: themeMode,
       themeAnimationDuration: AppMotion.standard,
       themeAnimationCurve: AppMotion.ease,
+      builder: (context, child) {
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: const AppLockGate(
         child: HomeScreen(),
       ),

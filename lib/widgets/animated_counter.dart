@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:attendly/core/utils/motion.dart';
 
 /// Smoothly animates integer transitions (240 ms) for live counters.
@@ -21,7 +21,7 @@ class AnimatedIntCounter extends StatelessWidget {
       tween: IntTween(begin: 0, end: value),
       duration: duration,
       curve: AppMotion.ease,
-      builder: (_, val, __) => Text('$val$suffix', style: style),
+      builder: (_, val, _) => Text('$val$suffix', style: style),
     );
   }
 }
@@ -44,7 +44,7 @@ class AnimatedPercentText extends StatelessWidget {
       tween: Tween<double>(begin: 0, end: percentage),
       duration: duration,
       curve: AppMotion.ease,
-      builder: (_, val, __) => Text(
+      builder: (_, val, _) => Text(
         '${val.toStringAsFixed(1)}%',
         style: style,
       ),

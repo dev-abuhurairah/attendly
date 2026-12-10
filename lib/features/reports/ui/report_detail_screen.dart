@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:attendly/core/theme/app_theme.dart';
@@ -150,7 +150,7 @@ class _ReportDetailScreenState extends ConsumerState<ReportDetailScreen> {
         _ReportHeaderCard(
           title: data.subject.name,
           subtitle:
-              '${data.section.name} • ${AppFormatters.displayIsoDate(data.lecture.date)} • ${data.lecture.time}',
+              '${data.section.name} â€¢ ${AppFormatters.displayIsoDate(data.lecture.date)} â€¢ ${data.lecture.time}',
           extra: data.lecture.topic,
         ),
         const SizedBox(height: 12),
@@ -204,7 +204,7 @@ class _ReportDetailScreenState extends ConsumerState<ReportDetailScreen> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           sliver: SliverList.separated(
             itemCount: data.rows.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (_, i) => _LectureRowTile(row: data.rows[i]),
           ),
         ),
@@ -226,7 +226,7 @@ class _ReportDetailScreenState extends ConsumerState<ReportDetailScreen> {
         _ReportHeaderCard(
           title: data.subject.name,
           subtitle:
-              '${data.section.name} • ${data.subject.creditHours} Cr. Hrs • ${data.totalLectures} Lectures',
+              '${data.section.name} â€¢ ${data.subject.creditHours} Cr. Hrs â€¢ ${data.totalLectures} Lectures',
           extra: 'Threshold: ${threshold.toStringAsFixed(0)}%',
         ),
         const SizedBox(height: 12),
@@ -302,7 +302,7 @@ class _ReportDetailScreenState extends ConsumerState<ReportDetailScreen> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           sliver: SliverList.separated(
             itemCount: data.rows.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (_, i) => _StudentStatsTile(
               stats: data.rows[i],
               threshold: threshold,
@@ -325,9 +325,9 @@ class _ReportDetailScreenState extends ConsumerState<ReportDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _ReportHeaderCard(
-          title: '${data.section.name} — Full Semester',
+          title: '${data.section.name} â€” Full Semester',
           subtitle:
-              '${data.semester.name} • ${data.subjectBreakdowns.length} Subjects • ${data.totalLectures} Lectures',
+              '${data.semester.name} â€¢ ${data.subjectBreakdowns.length} Subjects â€¢ ${data.totalLectures} Lectures',
           extra: 'Threshold: ${threshold.toStringAsFixed(0)}%',
         ),
         const SizedBox(height: 12),
@@ -403,7 +403,7 @@ class _ReportDetailScreenState extends ConsumerState<ReportDetailScreen> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           sliver: SliverList.separated(
             itemCount: data.rows.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (_, i) => _StudentStatsTile(
               stats: data.rows[i],
               threshold: threshold,
@@ -737,7 +737,7 @@ class _StudentStatsTile extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${stats.student.rollNo} • P ${stats.present}  A ${stats.absent}  L ${stats.leave}',
+                        '${stats.student.rollNo} â€¢ P ${stats.present}  A ${stats.absent}  L ${stats.leave}',
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),

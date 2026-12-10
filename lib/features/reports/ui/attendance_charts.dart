@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:attendly/core/theme/app_theme.dart';
 import 'package:attendly/core/utils/formatters.dart';
@@ -345,7 +345,7 @@ class AnimatedAttendanceProgressBar extends StatelessWidget {
       tween: Tween<double>(begin: 0, end: (percentage / 100.0).clamp(0.0, 1.0)),
       duration: duration,
       curve: AppMotion.ease,
-      builder: (_, value, __) {
+      builder: (_, value, _) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(6),
           child: LinearProgressIndicator(

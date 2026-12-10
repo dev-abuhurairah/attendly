@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -115,7 +115,7 @@ class HomeScreen extends ConsumerWidget {
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
             itemCount: sections.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final summary = sections[index];
               final card = _SectionCard(
@@ -316,7 +316,7 @@ class HomeScreen extends ConsumerWidget {
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemCount: semesters.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (ctx, index) {
                         final sem = semesters[index];
                         final isSelected = sem.id == activeId;
@@ -509,7 +509,7 @@ class _SectionCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${summary.studentCount} ${summary.studentCount == 1 ? 'student' : 'students'}'
-                      ' • ${summary.subjectCount} ${summary.subjectCount == 1 ? 'subject' : 'subjects'}',
+                      ' â€¢ ${summary.subjectCount} ${summary.subjectCount == 1 ? 'subject' : 'subjects'}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

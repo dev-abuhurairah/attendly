@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:attendly/core/utils/motion.dart';
@@ -55,7 +55,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate> {
       loading: () => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       ),
-      error: (_, __) => widget.child,
+      error: (_, _) => widget.child,
       data: (settings) {
         final unlockedView = !settings.appLockEnabled || _unlocked;
         if (unlockedView) {

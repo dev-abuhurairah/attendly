@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -416,7 +416,7 @@ class _TakeAttendanceScreenState extends ConsumerState<TakeAttendanceScreen> {
                             child: ListView.separated(
                               padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
                               itemCount: _students.length,
-                              separatorBuilder: (_, __) =>
+                              separatorBuilder: (_, _) =>
                                   const SizedBox(height: 8),
                               itemBuilder: (context, index) {
                                 final student = _students[index];

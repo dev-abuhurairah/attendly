@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:attendly/core/theme/app_theme.dart';
 import 'package:attendly/core/utils/motion.dart';
 
@@ -22,7 +22,7 @@ class AnimatedCheckmarkDialog extends StatefulWidget {
       barrierLabel: 'Saved',
       barrierColor: Colors.black45,
       transitionDuration: AppMotion.duration(context, AppMotion.fast),
-      pageBuilder: (ctx, _, __) => AnimatedCheckmarkDialog(message: message),
+      pageBuilder: (ctx, _, _) => AnimatedCheckmarkDialog(message: message),
     );
   }
 
@@ -79,7 +79,7 @@ class _AnimatedCheckmarkDialogState extends State<AnimatedCheckmarkDialog>
                 height: 72,
                 child: AnimatedBuilder(
                   animation: _controller,
-                  builder: (_, __) => CustomPaint(
+                  builder: (_, _) => CustomPaint(
                     painter: _CheckmarkPainter(
                       progress: reduce ? 1.0 : _controller.value,
                       color: AppColors.present,

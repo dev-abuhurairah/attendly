@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Standard animation timings kept between 200-400 ms and honoring reduce-motion.
 class AppMotion {

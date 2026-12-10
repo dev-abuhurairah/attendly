@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -102,7 +102,7 @@ class _StudentsTabState extends ConsumerState<StudentsTab> {
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
                         itemCount: filtered.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
                         itemBuilder: (context, index) {
                           final student = filtered[index];
                           final row = Dismissible(

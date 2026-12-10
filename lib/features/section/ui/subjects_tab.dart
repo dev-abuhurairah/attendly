@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -40,7 +40,7 @@ class SubjectsTab extends ConsumerWidget {
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
             itemCount: subjects.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final subject = subjects[index];
               final card = _SubjectCard(
@@ -299,7 +299,7 @@ class _SubjectCard extends ConsumerWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${subject.creditHours} Cr. Hrs • '
+                          '${subject.creditHours} Cr. Hrs â€¢ '
                           '${planned != null ? '$conducted / $planned lectures' : '$conducted ${conducted == 1 ? 'lecture' : 'lectures'}'}',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
